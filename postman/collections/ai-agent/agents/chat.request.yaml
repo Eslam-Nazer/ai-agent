@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{base_url}}/agents/chat"
+method: POST
+order: 1000
