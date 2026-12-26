@@ -7,6 +7,6 @@ export class AgentsService {
   constructor(private readonly llmService: LlmService) {}
 
   async chat(message: string) {
-    return this.llmService.generate(message, AGENT_INSTRUCTIONS);
+    return this.llmService.generateWithTools(message, AGENT_INSTRUCTIONS);
   }
 }
