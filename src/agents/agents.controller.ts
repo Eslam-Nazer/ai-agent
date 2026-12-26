@@ -7,7 +7,7 @@ export class AgentsController {
 
   @Post('chat')
   async chat(@Body() body: { message: string }) {
-    if (!body.message) {
+    if (!body || !body.message) {
       throw new BadRequestException('Message is required');
     }
     const reply = await this.agentsService.chat(body.message);

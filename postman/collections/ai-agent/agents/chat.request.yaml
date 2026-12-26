@@ -1,4 +1,7 @@
 $kind: http-request
 url: "{{base_url}}/agents/chat"
 method: POST
+body:
+  type: json
+  content: "{\r\n    \"message\": \"Hello\"\r\n}"
 order: 1000

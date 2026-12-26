@@ -16,10 +16,16 @@ export class LlmService {
     this.model = this.config.get<string>('GROQ_MODEL') ?? 'openai/gpt-oss-120b';
   }
 
-  async generate(message: string): Promise<string> {
+  async generate(message: string, instructions: string): Promise<string> {
     const response = this.client.responses.create({
       model: this.model,
-      input: message,
+      instructions: instructions,
+      input: [
+        {
+          role: 'user',
+          content: message,
+        },
+      ],
     });
 
     return (await response).output_text;
